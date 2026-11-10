@@ -16,7 +16,7 @@ create type entry_type as enum(
 
 create table transactions(
     id uuid primary key default gen_random_uuid(),
-    indempotency_key text not null ,
+    idempotency_key text not null,
     initiated_by uuid not null references users(id),
     type txn_type not null,
     from_account_id uuid not null references accounts(id),
@@ -25,13 +25,13 @@ create table transactions(
     currency char(3) not null default 'INR',
     status txn_status not null default 'PENDING',
     failure_reason text,
-    description text check(length(description)<140),
+    description text check(length(description)<=140),
     request_hash text not null,
     reversal_of uuid references transactions(id),
     created_at timestamptz not null default now(),
     completed_at timestamptz,
     constraint unique_idempotency_per_user
-    unique(initiated_by, indempotency_key)
+    unique(initiated_by, idempotency_key)
     ,
     constraint differenct_source_and_destination
     check(from_account_id != to_account_id)
@@ -78,7 +78,7 @@ WHERE reversal_of IS NOT NULL;
 create function forbid_ledger_change()
 returns trigger as $$
 begin
-raise exception 'Ledger entries cannot be updated, or deleted directly. They are created automatically when transactions are processed.(%blocked)',TG_OP;
+raise exception 'Ledger entries cannot be updated, or deleted directly. They are created automatically when transactions are processed. (% blocked)',TG_OP;
 end;
 $$ language plpgsql;
 
@@ -97,7 +97,8 @@ begin
     from ledger_entries where transaction_id=NEW.transaction_id;
 
     if(diff!=0) then
-        raise exception 'Transaction is not balanced. Total credits and debits must be equal.';
+        raise exception 'Transaction % is not balanced (off by %). Total credits and debits must be equal.',
+            NEW.transaction_id, diff;
     end if;
     return null;
 end;

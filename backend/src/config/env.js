@@ -11,6 +11,9 @@ const envSchema = z.object({
   JWT_ACCESS_SECRET: z.string().min(32, 'JWT_ACCESS_SECRET must be at least 32 characters'),
   JWT_REFRESH_SECRET: z.string().min(32, 'JWT_REFRESH_SECRET must be at least 32 characters'),
   CORS_ORIGIN: z.string().default('http://localhost:5173'),
+  SEED_ADMIN_EMAIL: z.string().email().optional(),
+  SEED_ADMIN_NAME: z.string().optional(),
+  SEED_ADMIN_PASSWORD: z.string().optional(),
 });
 
 const result = envSchema.safeParse(process.env);
