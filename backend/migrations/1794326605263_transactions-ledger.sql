@@ -16,7 +16,7 @@ create type entry_type as enum(
 
 create table transactions(
     id uuid primary key default gen_random_uuid(),
-    indempotency_key text not null unique,
+    indempotency_key text not null ,
     initiated_by uuid not null references users(id),
     type txn_type not null,
     from_account_id uuid not null references accounts(id),
@@ -144,7 +144,7 @@ DROP TRIGGER IF EXISTS ledger_entries_append_only ON ledger_entries;
 
 -- 2. Drop trigger functions
 DROP FUNCTION IF EXISTS check_txn_balanced();
-DROP FUNCTION IF EXISTS forbid_ledger_entry();
+DROP FUNCTION IF EXISTS forbid_ledger_change();
 
 -- 3. Drop indexes
 DROP INDEX IF EXISTS idx_outbox_events_unprocessed;
