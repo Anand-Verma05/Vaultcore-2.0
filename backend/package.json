@@ -10,7 +10,8 @@
     "migrate:create":"node-pg-migrate create --migration-file-language sql",
     "migrate:up":"node-pg-migrate up",
     "migrate:down":"node-pg-migrate down",
-    "seed":"node scripts/seed.js"
+    "seed":"node scripts/seed.js",
+    "migrate:test":"node-pg-migrate up -d TEST_DATABASE_URL"
   
   },
   "keywords": [],
