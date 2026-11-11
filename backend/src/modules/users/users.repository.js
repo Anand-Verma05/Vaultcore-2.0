@@ -47,4 +47,11 @@ async function resetFailedLogins(id, db = pool) {
   await db.query('UPDATE users SET failed_logins = 0, locked_until = NULL WHERE id = $1', [id]);
 }
 
-module.exports = { findByEmail, findById, create, recordFailedLogin, resetFailedLogins };
+// Locks the user's row until the transaction ends. Only useful with a
+// transaction client: on the bare pool the lock would end immediately.
+async function findByIdForUpdate(id, db = pool) {
+  const { rows } = await db.query('SELECT id FROM users WHERE id = $1 FOR UPDATE', [id]);
+  return rows[0];
+}
+
+module.exports = { findByEmail, findById, create, recordFailedLogin, resetFailedLogins,findByIdForUpdate };
