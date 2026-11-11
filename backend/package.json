@@ -4,16 +4,15 @@
   "description": "a banking simulation",
   "main": "src/server.js",
   "scripts": {
-    "dev":"nodemon src/server.js",
-    "start":"node src/server.js",
-    "test":"jest --runInBand",
-    "migrate:create":"node-pg-migrate create --migration-file-language sql",
-    "migrate:up":"node-pg-migrate up",
-    "migrate:down":"node-pg-migrate down",
-    "seed":"node scripts/seed.js",
-    "migrate:test_up":"node-pg-migrate up -d TEST_DATABASE_URL",
-    "migrate:test_down":"node-pg-migrate down -d TEST_DATABASE_URL"
-  
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "test": "jest --runInBand",
+    "migrate:create": "node-pg-migrate create --migration-file-language sql",
+    "migrate:up": "node-pg-migrate up",
+    "migrate:down": "node-pg-migrate down",
+    "seed": "node scripts/seed.js",
+    "migrate:test_up": "node-pg-migrate up -d TEST_DATABASE_URL",
+    "migrate:test_down": "node-pg-migrate down -d TEST_DATABASE_URL"
   },
   "keywords": [],
   "author": "",
@@ -37,6 +36,7 @@
     "jest": "^30.5.2",
     "node-pg-migrate": "^9.0.0",
     "nodemon": "^3.1.14",
+    "pino-pretty": "^13.2.0",
     "supertest": "^7.3.2"
   }
 }
