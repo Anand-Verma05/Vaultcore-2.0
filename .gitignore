@@ -36,3 +36,9 @@ desktop.ini
 # Temporary files
 tmp/
 temp/
+
+# Microsoft Office lock files (e.g. ~$doubts.docx)
+~$*
+
+# Learning experiments (Step 13): not part of the project
+backend/scripts/experiments/
