@@ -41,4 +41,11 @@ async function findByIdForUser(id, userId, db = pool) {
   return rows[0];
 }
 
-module.exports = { countOpenByUser, create, listByUser, findByIdForUser };
+// Resolves a recipient's account number to its id. Deliberately returns ONLY
+// the id: a sender must never learn the recipient's balance, owner or status.
+async function findByAccountNumber(accountNumber, db = pool) {
+  const { rows } = await db.query('SELECT id FROM accounts WHERE account_number = $1', [accountNumber]);
+  return rows[0];
+}
+
+module.exports = { countOpenByUser, create, listByUser, findByIdForUser, findByAccountNumber };
